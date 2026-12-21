@@ -228,11 +228,16 @@ export default function ResultPanel({
           type="button"
           onClick={() => window.print()}
           disabled={parcelCount === 0}
-          className="rounded border border-zinc-400 px-3 py-1 text-xs font-medium disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded border border-[var(--nav-rule)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-blue-600 hover:text-blue-700 disabled:opacity-50"
         >
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
           인쇄하기
         </button>
-        <span className="text-xs text-zinc-500">결과표만 A4 가로 한 장으로 인쇄돼요. (인쇄 창에서 PDF로 저장도 가능)</span>
+        <span className="text-xs text-[var(--nav-muted)]">결과표만 A4 가로 한 장으로 인쇄돼요. (인쇄 창에서 PDF로 저장도 가능)</span>
       </div>
       {unsaved && (
         <p role="note" className="no-print text-xs text-red-600 dark:text-red-400">
@@ -298,19 +303,19 @@ export default function ResultPanel({
           </datalist>
           <table className="w-full min-w-[60rem] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-300 dark:border-zinc-700">
-                <th className="no-print w-16 py-1 pr-1 font-medium">순서 바꾸기</th>
-                <th className="w-12 py-1 pr-2 font-medium">순번</th>
-                <th className="py-1 pr-2 font-medium">지번 주소</th>
-                <th className="w-24 py-1 pr-2 font-medium">시각</th>
-                <th className="w-24 py-1 pr-2 text-right font-medium">다음까지 (km)</th>
-                <th className="w-24 py-1 pr-2 text-right font-medium">다음까지 (분)</th>
-                {settings.mode === "transit" && <th className="w-14 py-1 pr-2 text-right font-medium">환승</th>}
-                {settings.mode === "transit" && <th className="w-64 py-1 pr-2 font-medium">이용 노선</th>}
-                <th className="w-28 py-1 pr-2 font-medium">표시</th>
-                <th className="w-14 py-1 pr-2 font-medium">조사 완료</th>
-                <th className="w-32 py-1 pr-2 font-medium">이용 현황</th>
-                <th className="w-48 py-1 font-medium">메모</th>
+              <tr className="border-y border-[var(--nav-rule)] bg-[#f1f5fa] text-[var(--kamco-navy)]">
+                <th className="no-print w-16 py-2 pl-2 pr-1 font-semibold">순서 바꾸기</th>
+                <th className="w-12 py-2 pr-2 font-semibold">순번</th>
+                <th className="py-2 pr-2 font-semibold">지번 주소</th>
+                <th className="w-24 py-2 pr-2 font-semibold">시각</th>
+                <th className="w-24 py-2 pr-2 text-right font-semibold">다음까지 (km)</th>
+                <th className="w-24 py-2 pr-2 text-right font-semibold">다음까지 (분)</th>
+                {settings.mode === "transit" && <th className="w-14 py-2 pr-2 text-right font-semibold">환승</th>}
+                {settings.mode === "transit" && <th className="w-64 py-2 pr-2 font-semibold">이용 노선</th>}
+                <th className="w-28 py-2 pr-2 font-semibold">표시</th>
+                <th className="w-14 py-2 pr-2 font-semibold">조사 완료</th>
+                <th className="w-32 py-2 pr-2 font-semibold">이용 현황</th>
+                <th className="w-48 py-2 pr-2 font-semibold">메모</th>
               </tr>
             </thead>
             <tbody>

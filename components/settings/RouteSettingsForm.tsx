@@ -25,8 +25,8 @@ export type OriginState = {
   message: string;
 };
 
-const inputClass = "mt-1 w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-600";
-const smallButton = "rounded border border-zinc-400 px-2 py-1 text-xs disabled:opacity-50";
+const inputClass = "mt-1 w-full rounded-lg border border-[var(--nav-rule)] bg-white px-2.5 py-1.5 text-sm text-[var(--ink)] placeholder:text-slate-400";
+const smallButton = "rounded border border-[var(--nav-rule)] bg-white px-2.5 py-1 text-xs font-medium text-[var(--ink)] hover:border-blue-600 hover:text-blue-700 disabled:opacity-50";
 
 const subscribeNothing = () => () => {};
 
@@ -231,7 +231,7 @@ export default function RouteSettingsForm({
         <button
           type="submit"
           disabled={selectedCount === 0 || busy}
-          className="w-full rounded bg-blue-600 py-2 font-medium text-white disabled:opacity-50"
+          className="btn-kamco-primary w-full text-sm"
         >
           {busy ? "계산 중…" : "동선 만들기"}
         </button>

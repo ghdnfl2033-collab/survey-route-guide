@@ -47,8 +47,13 @@ export default function ExportButton({
         type="button"
         onClick={onClick}
         disabled={busy || (plan.orderIds.length === 0 && excluded.length === 0)}
-        className="rounded border border-zinc-400 px-3 py-1 text-xs font-medium disabled:opacity-50"
+        className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
       >
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
         {busy ? "만드는 중…" : "엑셀 내려받기"}
       </button>
       {message && (

@@ -27,6 +27,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // 정적 파일(_next, 아이콘)은 제외
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  // 정적 파일(_next, 아이콘, 공개 이미지)은 제외
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|images/).*)"],
 };

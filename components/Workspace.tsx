@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import KakaoMap, { ROUTE_COLORS } from "@/components/map/KakaoMap";
+import BrandLogo from "@/components/BrandLogo";
 import LogoutButton from "@/components/LogoutButton";
 import UploadPanel from "@/components/upload/UploadPanel";
 import GroupPanel from "@/components/groups/GroupPanel";
@@ -552,18 +553,33 @@ export default function Workspace() {
 
   return (
     <div className="print-root flex h-screen flex-col">
-      <header className="hdr-card no-print flex items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <div>
-          <h1 className="brand">실태조사 길잡이</h1>
-          <p className="brand-sub mt-1">국유재산 실태조사 · 방문 순서를 가장 짧게</p>
+      <header className="kamco-topbar no-print">
+        <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6">
+          <BrandLogo compact subtitle="국유재산 실태조사 · 이동 수단별 최적 방문 동선" />
+          <div className="flex items-center gap-3">
+            {parcels.length > 0 && (
+              <div className="hidden items-center gap-2 rounded-lg border border-[var(--nav-line)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs text-[var(--ink-secondary)] md:flex">
+                <span>
+                  등록 <strong className="font-bold text-[var(--kamco-navy)]">{parcels.length}</strong>곳
+                </span>
+                <span className="text-[var(--nav-rule)]">|</span>
+                <span>
+                  선택 <strong className="font-bold text-[var(--kamco-blue)]">{selectedIds.length}</strong>곳
+                </span>
+              </div>
+            )}
+            <LogoutButton />
+          </div>
         </div>
-        <LogoutButton />
       </header>
 
-      <div className="no-print flex min-h-0 flex-1 flex-col gap-3 pt-3 md:flex-row">
-        <aside className="w-full overflow-y-auto p-4 pl-6 md:w-[26rem]">
-          <section aria-labelledby="sec-upload" className="mb-6">
-            <h2 id="sec-upload" className="mb-2 font-semibold">① 목록 올리기</h2>
+      <div className="no-print flex min-h-0 flex-1 flex-col gap-3 p-3 md:flex-row md:gap-4 md:p-4">
+        <aside className="kamco-sidebar w-full space-y-3.5 overflow-y-auto pr-0.5 md:w-[25rem]">
+          <section aria-labelledby="sec-upload" className="step-card">
+            <h2 id="sec-upload" className="step-heading">
+              <span className="step-num" aria-hidden="true">1</span>
+              <span>목록 올리기</span>
+            </h2>
             <UploadPanel
               onLoaded={findLocations}
               onAdd={addLocations}
@@ -572,17 +588,20 @@ export default function Workspace() {
               disabled={lookup.working}
             />
             {lookup.working && (
-              <p className="mt-2 text-sm" aria-live="polite">
+              <p className="mt-2 text-xs font-medium text-[var(--kamco-blue)]" aria-live="polite">
                 위치 찾는 중… {lookup.done}/{lookup.total}
               </p>
             )}
             {lookup.error && (
-              <p role="alert" className="mt-2 text-sm text-red-600">{lookup.error}</p>
+              <p role="alert" className="mt-2 text-xs font-medium text-red-600">{lookup.error}</p>
             )}
           </section>
 
-          <section aria-labelledby="sec-pick" className="mb-6">
-            <h2 id="sec-pick" className="mb-2 font-semibold">② 필지 고르기</h2>
+          <section aria-labelledby="sec-pick" className="step-card">
+            <h2 id="sec-pick" className="step-heading">
+              <span className="step-num" aria-hidden="true">2</span>
+              <span>필지 고르기</span>
+            </h2>
             <ParcelList
               parcels={parcels}
               selectedIds={selectedIds}
@@ -602,7 +621,7 @@ export default function Workspace() {
               busy={lookup.working}
             />
             {pickNotice && !pickingId && (
-              <p className="mt-2 text-sm text-blue-700 dark:text-blue-400" aria-live="polite">{pickNotice}</p>
+              <p className="mt-2 text-xs font-medium text-blue-700" aria-live="polite">{pickNotice}</p>
             )}
             <GroupPanel
               groups={groups}
@@ -615,8 +634,11 @@ export default function Workspace() {
             />
           </section>
 
-          <section aria-labelledby="sec-settings">
-            <h2 id="sec-settings" className="mb-2 font-semibold">③ 동선 설정</h2>
+          <section aria-labelledby="sec-settings" className="step-card">
+            <h2 id="sec-settings" className="step-heading">
+              <span className="step-num" aria-hidden="true">3</span>
+              <span>동선 설정</span>
+            </h2>
             <RouteSettingsForm
               origin={origin}
               onOriginAddressChange={handleOriginAddressChange}
@@ -650,8 +672,8 @@ export default function Workspace() {
             onPick={handleMapPick}
           />
           {drawing && drawing.segments.length > 0 && result && (
-            <div className="absolute bottom-6 left-3 z-10 rounded bg-white/90 px-3 py-2 text-xs text-zinc-800 shadow dark:bg-zinc-900/90 dark:text-zinc-100">
-              <p className="mb-1 font-semibold">경로 (순서대로 직선 연결)</p>
+            <div className="absolute bottom-6 left-3 z-10 rounded-lg border border-[var(--nav-line)] bg-white/95 px-3.5 py-2.5 text-xs text-[var(--ink)] shadow-md backdrop-blur-xs">
+              <p className="mb-1.5 font-bold text-[var(--kamco-navy)]">경로 안내 (순서대로 직선 연결)</p>
               <p className="flex items-center gap-2">
                 <span className="inline-block w-8 border-t-4" style={{ borderColor: ROUTE_COLORS[result.settings.mode] }} />
                 길찾기 결과로 계산한 구간
@@ -660,13 +682,13 @@ export default function Workspace() {
                 <span className="inline-block w-8 border-t-4 border-dashed opacity-60" style={{ borderColor: ROUTE_COLORS[result.settings.mode] }} />
                 추정값 구간
               </p>
-              <p className="mt-1 text-zinc-500">마커의 숫자는 방문 순서예요. 빨간 마커는 출발지예요.</p>
+              <p className="mt-1 text-[var(--nav-muted)]">마커의 숫자는 방문 순서예요. 빨간 마커는 출발지예요.</p>
             </div>
           )}
           {pickingId && (
             <div
               role="status"
-              className="absolute left-1/2 top-3 z-10 flex max-w-[90%] -translate-x-1/2 items-center gap-3 rounded bg-zinc-900 px-4 py-2 text-sm text-white shadow-lg"
+              className="absolute left-1/2 top-3 z-10 flex max-w-[90%] -translate-x-1/2 items-center gap-3 rounded-lg bg-[var(--kamco-navy)] px-4 py-2.5 text-xs text-white shadow-lg sm:text-sm"
             >
               <span>
                 <strong>{pickingOrigin ? "출발지" : pickingParcel?.address}</strong>의 위치를 지도에서 눌러 주세요.
@@ -675,7 +697,7 @@ export default function Workspace() {
               <button
                 type="button"
                 onClick={() => setPickingId(null)}
-                className="shrink-0 rounded border border-white/60 px-2 py-0.5"
+                className="shrink-0 rounded border border-white/60 px-2.5 py-0.5 text-xs font-medium hover:bg-white/10"
               >
                 취소
               </button>
@@ -684,10 +706,13 @@ export default function Workspace() {
         </main>
       </div>
 
-      <section aria-labelledby="sec-result" className="print-area panel-result mt-3 max-h-[40vh] overflow-y-auto p-5">
-        <h2 id="sec-result" className="mb-2 font-semibold">④ 결과</h2>
+      <section aria-labelledby="sec-result" className="print-area panel-result max-h-[40vh] overflow-y-auto px-5 py-4 md:px-6">
+        <h2 id="sec-result" className="step-heading">
+          <span className="step-num" aria-hidden="true">4</span>
+          <span>방문 동선 결과</span>
+        </h2>
         {routing ? (
-          <p className="text-sm" aria-live="polite">길을 찾아 가장 짧은 순서를 계산하는 중이에요…</p>
+          <p className="text-sm font-medium text-[var(--kamco-blue)]" aria-live="polite">길을 찾아 가장 짧은 순서를 계산하는 중이에요…</p>
         ) : result ? (
           <ResultPanel settings={viewSettings ?? result.settings} plan={viewPlan ?? result.plan} parcels={result.parcels}
             days={result.days ? { plans: result.days, index: result.dayIndex, startDate: result.settings.date, fullCount: result.plan.orderIds.length } : null}
@@ -707,7 +732,7 @@ export default function Workspace() {
             refreshing={refreshing}
           />
         ) : (
-          <p className="text-sm text-zinc-500">동선 결과 요약과 순서표가 들어올 자리예요.</p>
+          <p className="text-sm text-[var(--nav-muted)]">필지를 고르고 &lsquo;동선 만들기&rsquo;를 누르면 최적 방문 순서와 소요 시간표가 여기에 표시됩니다.</p>
         )}
       </section>
     </div>

@@ -1,24 +1,27 @@
 @import "tailwindcss";
 
-/* 어두운 화면 설정은 따르지 않는다: 종이 같은 밝은 바탕이 이 디자인의 기본이다 */
+/* 어두운 화면 설정은 따르지 않는다: 깔끔한 공공기관 밝은 포털 바탕이 기본이다 */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #f5f4ef;
-  --ink: #0f0f0e;
-  --card-dark: #151515;
-  --card-cream: #f9f6f1;
-  --red: #ef5d44;
-  --yellow: #fcdd71;
-  --blue: #9fd5f7;
-  --nav-muted: #62615d;
-  --nav-line: rgba(15, 15, 14, 0.08);
-  --nav-rule: rgba(15, 15, 14, 0.16);
-  --r: 22px;
-  --background: var(--paper);
+  --kamco-navy: #003060;
+  --kamco-blue: #004b97;
+  --kamco-blue-hover: #003a75;
+  --kamco-blue-mid: #1a66b8;
+  --kamco-blue-soft: #edf4fc;
+  --kamco-red: #e61e2b;
+  --surface-bg: #f4f7fb;
+  --surface-card: #ffffff;
+  --surface-muted: #f8fafd;
+  --ink: #172334;
+  --ink-secondary: #4a5a70;
+  --nav-muted: #617187;
+  --nav-line: #e2e8f0;
+  --nav-rule: #cbd5e1;
+  --r: 12px;
+  --background: var(--surface-bg);
   --foreground: var(--ink);
-  --display: var(--font-archivo), var(--font-noto-kr), "Arial Black", Impact, system-ui, sans-serif;
-  --sans: var(--font-inter), var(--font-noto-kr), system-ui, -apple-system, "Segoe UI", "Malgun Gothic", Roboto, Arial, sans-serif;
+  --sans: var(--font-inter), var(--font-noto-kr), "Pretendard", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 @theme inline {
@@ -27,13 +30,14 @@
   --font-sans: var(--sans);
 }
 
-/* 파란색 버튼·안내를 이 디자인의 잉크색(검정)과 종이색으로 바꾼다 */
+/* Tailwind blue 계열을 캠코 스타일 공공 금융 블루 팔레트에 맞춘다 */
 @theme {
-  --color-blue-50: #efede6;
-  --color-blue-300: rgba(15, 15, 14, 0.28);
-  --color-blue-600: #0f0f0e;
-  --color-blue-700: #0f0f0e;
-  --color-blue-800: #0f0f0e;
+  --color-blue-50: #edf4fc;
+  --color-blue-100: #dbe9fa;
+  --color-blue-300: #8db8e8;
+  --color-blue-600: #004b97;
+  --color-blue-700: #003a75;
+  --color-blue-800: #002c5a;
 }
 
 html {
@@ -41,7 +45,7 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background: var(--surface-bg);
   color: var(--ink);
   font-family: var(--sans);
   text-rendering: geometricPrecision;
@@ -49,328 +53,206 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 3px;
+  outline: 2px solid var(--kamco-blue);
+  outline-offset: 2px;
 }
 
-/* ── 공통 모양: 버튼은 알약, 입력 칸은 둥글게 ── */
+/* ── 공통 모양: 단정한 공공 포털 라운드 ── */
 button.rounded,
 a.rounded {
-  border-radius: 9999px;
+  border-radius: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
 }
+
+button.rounded:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
 input[type="text"],
 input[type="date"],
 input[type="time"],
 input[type="number"],
-input[type="password"] {
-  border-radius: 12px;
+input[type="password"],
+textarea {
+  border-radius: 8px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-/* ── 작업 화면: 흰 헤더 카드 + 둥근 패널 ── */
-.hdr-card {
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+  border-color: var(--kamco-blue);
+  box-shadow: 0 0 0 3px rgba(0, 75, 151, 0.12);
+  outline: none;
+}
+
+/* ── 상단 브랜드 헤더 (캠코 공공기관 포털 스타일) ── */
+.kamco-topbar {
   position: relative;
-  z-index: 5;
-  margin: 0 16px;
-  background: #fff;
-  border-radius: 0 0 var(--r) var(--r);
-  box-shadow: 0 0 0 1px var(--nav-line), 0 16px 36px -24px rgba(15, 15, 14, 0.3);
+  z-index: 10;
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--nav-line);
+  box-shadow: 0 1px 3px rgba(15, 35, 66, 0.04);
 }
-.brand {
-  font-family: var(--display);
-  font-weight: 900;
-  font-stretch: 85%;
-  font-size: 1.7rem;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  -webkit-text-stroke: 0.3px currentColor;
+
+.kamco-topbar::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--kamco-navy) 0%, var(--kamco-blue) 84%, var(--kamco-red) 84%, var(--kamco-red) 100%);
 }
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--kamco-navy);
+}
+
 .brand-sub {
-  font-size: 0.65rem;
-  letter-spacing: 0.02em;
+  font-size: 0.72rem;
+  letter-spacing: -0.01em;
   color: var(--nav-muted);
 }
-.arrow-dot {
+
+/* ── 주요 버튼 스타일 ── */
+.btn-kamco-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 9999px;
-  background: var(--ink);
-  color: #fff;
+  gap: 0.5rem;
+  border-radius: 8px;
+  background: var(--kamco-blue);
+  color: #ffffff;
+  padding: 0.65rem 1.25rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
 }
-.pill-ink {
+
+.btn-kamco-primary:hover:not(:disabled) {
+  background: var(--kamco-blue-hover);
+  box-shadow: 0 4px 12px rgba(0, 75, 151, 0.22);
+}
+
+.btn-kamco-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-kamco-outline {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  background: var(--ink);
-  color: #fff;
-  padding: 0.6rem 1.3rem;
-  font-weight: 700;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--nav-rule);
+  background: #ffffff;
+  color: var(--ink);
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
-.pill-ink:disabled {
-  opacity: 0.5;
+
+.btn-kamco-outline:hover:not(:disabled) {
+  border-color: var(--kamco-blue);
+  color: var(--kamco-blue);
+  background: var(--kamco-blue-soft);
 }
+
+/* ── 작업 화면 레이아웃 ── */
 @media (min-width: 768px) {
   /* 넓은 화면에서는 페이지 전체가 스크롤되지 않고, 목록·결과 칸만 안에서 스크롤된다 */
   .print-root {
-    position: relative; /* 화면에 보이지 않게 숨긴 선택 버튼(sr-only)이 바깥으로 삐져나와 스크롤을 만들지 않게 한다 */
+    position: relative;
     overflow: hidden;
-    /* clip은 사용자 스크롤뿐 아니라 브라우저의 자동 스크롤(포커스 이동 등)도 막는다.
-       hidden만 쓰면 자동 스크롤로 화면이 한 번 밀린 뒤 되돌릴 방법이 없어 위쪽(지도)이 안 보이게 된다 */
     overflow: clip;
   }
 }
-.panel-map {
-  margin: 0 16px;
-  overflow: hidden;
-  border-radius: var(--r);
-  box-shadow: 0 0 0 1px var(--nav-line);
-}
-.panel-result {
-  margin: 0 16px;
-  background: #fff;
-  border-radius: var(--r) var(--r) 0 0;
-  box-shadow: 0 0 0 1px var(--nav-line), 0 -16px 36px -28px rgba(15, 15, 14, 0.3);
-}
-aside section > h2,
-.panel-result > h2 {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-}
-aside {
-  background: var(--paper);
-  /* 화면에 보이지 않게 숨긴 선택 버튼(sr-only)이 이 칸 안에 머물게 한다 (포커스가 가도 페이지 전체가 밀리지 않는다) */
+
+.kamco-sidebar {
+  background: var(--surface-bg);
   position: relative;
 }
 
-/* ── 로그인 화면: 큰 제목 + 움직이는 색 타일 모자이크 ── */
-.login-stage {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  height: 100svh;
-  overflow: hidden;
-  background: var(--paper);
-  --col: clamp(104px, 21vw, 205px);
-  --gap: 13px;
-  --pitch: calc(var(--col) * 1.376);
-  --ch: calc(var(--pitch) - var(--gap));
-}
-.login-body {
-  position: relative;
-  display: grid;
-  min-height: 0;
-  grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr;
-}
-@media (min-width: 900px) {
-  .login-body {
-    grid-template-columns: minmax(0, 1fr) calc(3 * var(--col) + 2 * var(--gap) + 62px);
-    grid-template-rows: 1fr;
-  }
-}
-.hero-copy {
-  align-self: center;
-  padding: 24px clamp(20px, 6vw, 86px);
-  max-width: 680px;
-}
-.hero-h1 {
-  font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  font-size: clamp(2.6rem, 8.5vw, 5.6rem);
-  -webkit-text-stroke: 1px currentColor;
-}
-.hero-h1 .ln {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
-}
-.hero-h1 .ln > span {
-  display: block;
-  animation: lineRise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.hero-h1 .ln:nth-child(2) > span {
-  animation-delay: 0.085s;
-}
-.hero-h1 .ln:nth-child(3) > span {
-  animation-delay: 0.17s;
-}
-.hero-p {
-  margin-top: 1.2rem;
-  max-width: 28rem;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  animation: riseIn 0.9s 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
-}
-.hero-acts {
-  margin-top: 1.5rem;
-  max-width: 26rem;
-  animation: riseIn 0.9s 0.62s cubic-bezier(0.25, 1, 0.5, 1) both;
-}
-.login-hdr {
-  animation: hdrDrop 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes lineRise {
-  from {
-    transform: translateY(110%);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes riseIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes hdrDrop {
-  from {
-    transform: translateY(calc(-100% - 48px));
-  }
-  to {
-    transform: none;
-  }
+.step-card {
+  background: var(--surface-card);
+  border: 1px solid var(--nav-line);
+  border-radius: var(--r);
+  padding: 1rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(15, 35, 66, 0.03);
 }
 
-.mosaic {
-  position: relative;
-  min-height: 200px;
-  overflow: hidden;
-  margin-right: 62px;
-}
-@media (max-width: 899px) {
-  .mosaic {
-    margin: 0 auto;
-    width: calc(3 * var(--col) + 2 * var(--gap));
-  }
-}
-.mosaic .col {
-  position: absolute;
-  top: 0;
-  width: var(--col);
+.step-heading {
   display: flex;
-  flex-direction: column;
-  gap: var(--gap);
-  animation: colDown 14.6s linear infinite;
-  will-change: transform;
-}
-.mosaic .c1 {
-  left: 0;
-  margin-top: 86px;
-}
-.mosaic .c2 {
-  left: calc(var(--col) + var(--gap));
-  margin-top: -11.5px;
-  animation-name: colUp;
-}
-.mosaic .c3 {
-  left: calc(2 * (var(--col) + var(--gap)));
-  margin-top: 86.5px;
-}
-/* 5칸을 두 번 이어 붙였으므로 절반만 움직이면 처음과 같은 모양이 되어 끊김 없이 이어진다 */
-@keyframes colDown {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, calc(-50% - var(--gap) / 2), 0);
-  }
-}
-@keyframes colUp {
-  from {
-    transform: translate3d(0, calc(-50% - var(--gap) / 2), 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-.cell {
-  position: relative;
-  flex: none;
-  height: var(--ch);
-  border-radius: var(--r);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px;
-  font-family: var(--display);
-  font-weight: 900;
-  line-height: 1;
-}
-.cell::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.13;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-.cell.red {
-  background: var(--red);
-  color: #fff;
-}
-.cell.yellow {
-  background: var(--yellow);
-}
-.cell.blue {
-  background: var(--blue);
-}
-.cell.cream {
-  background: var(--card-cream);
-  box-shadow: inset 0 0 0 1px #e9e6df;
-}
-.cell.dark {
-  background: var(--card-dark);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-}
-.cell.dark::after {
-  mix-blend-mode: screen;
-  opacity: 0.035;
-}
-.cell .big {
-  font-size: calc(var(--col) * 0.62);
-  letter-spacing: -0.06em;
-}
-.cell .tag {
-  font-size: calc(var(--col) * 0.1);
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
-  letter-spacing: 0;
-  margin-top: 8px;
-  font-family: var(--sans);
-}
-.cell svg {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 34%;
-  height: auto;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  color: var(--kamco-navy);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #eef2f7;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mosaic .col {
-    animation: none;
-  }
-  .hero-h1 .ln > span,
-  .hero-p,
-  .hero-acts,
-  .login-hdr {
-    animation: none;
-  }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 6px;
+  background: var(--kamco-blue);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.panel-map {
+  overflow: hidden;
+  border-radius: var(--r);
+  border: 1px solid var(--nav-line);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 35, 66, 0.05);
+}
+
+.panel-result {
+  background: var(--surface-card);
+  border-top: 1px solid var(--nav-line);
+  box-shadow: 0 -2px 10px rgba(15, 35, 66, 0.04);
+}
+
+/* ── 로그인 화면: 깔끔한 공공기관 포털 스타일 ── */
+.login-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f5f8fc 0%, #eef3f9 100%);
+}
+
+.login-hero-card {
+  background: #ffffff;
+  border: 1px solid var(--nav-line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px -12px rgba(0, 48, 96, 0.1);
+}
+
+.kamco-feature-tile {
+  background: #ffffff;
+  border: 1px solid var(--nav-line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.kamco-feature-tile:hover {
+  border-color: #b7cde6;
+  box-shadow: 0 4px 14px -6px rgba(0, 75, 151, 0.14);
 }
 
 /* 인쇄용 화면 (nice): 결과표만 A4 가로 한 장에 담는다. 지도·입력 화면·버튼은 인쇄하지 않는다. */

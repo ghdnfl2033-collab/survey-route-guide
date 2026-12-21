@@ -84,17 +84,17 @@ export default function UploadPanel({
           accept=".xlsx,.csv"
           onChange={onFileChange}
           disabled={busy || disabled}
-          className="block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-white"
+          className="block w-full cursor-pointer rounded-lg border border-dashed border-[var(--nav-rule)] bg-[var(--surface-muted)] p-2 text-xs text-[var(--ink-secondary)] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-700"
         />
       </label>
 
-      <p className="text-xs text-zinc-500">
+      <p className="rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
         ⓘ 첫 번째 시트의 첫 번째 열에 지번 주소만 적어 올려 주세요. 제목 행 없이 첫 줄부터 읽어요.
         이름·연락처 같은 개인정보는 엑셀에 넣지 마세요.
       </p>
 
-      <div className="space-y-1 border-t border-zinc-200 pt-3 dark:border-zinc-700">
-        <label htmlFor="paste-addresses" className="text-sm font-medium">주소 직접 붙여넣기</label>
+      <div className="space-y-2 border-t border-[var(--nav-line)] pt-3">
+        <label htmlFor="paste-addresses" className="block text-xs font-semibold text-[var(--ink)]">주소 직접 붙여넣기</label>
         <textarea
           id="paste-addresses"
           value={pasteText}
@@ -102,20 +102,20 @@ export default function UploadPanel({
           rows={4}
           disabled={disabled}
           placeholder={PASTE_PLACEHOLDER}
-          className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-600"
+          className="w-full rounded-lg border border-[var(--nav-rule)] bg-white px-3 py-2 text-xs leading-relaxed text-[var(--ink)] placeholder:text-slate-400"
         />
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={addPasted}
             disabled={disabled || pasteText.trim() === ""}
-            className="rounded bg-blue-600 px-3 py-1.5 text-sm text-white disabled:opacity-50"
+            className="rounded bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
           >
             목록에 추가
           </button>
-          <span className="text-xs text-zinc-500">최대 {MAX_PASTE_LINES}줄 · 지금 목록에 이어서 추가돼요</span>
+          <span className="text-xs text-[var(--nav-muted)]">최대 {MAX_PASTE_LINES}줄 · 이어서 추가</span>
         </div>
-        <p className="text-xs text-zinc-500">엑셀에서 주소 칸을 복사해 붙여넣어도 돼요. 여러 열을 복사해도 첫 번째 열만 읽어요.</p>
+        <p className="text-xs text-[var(--nav-muted)]">엑셀에서 주소 칸을 복사해 붙여넣어도 돼요. 여러 열을 복사해도 첫 번째 열만 읽어요.</p>
         {pasteError && <p role="alert" className="text-sm text-red-600">{pasteError}</p>}
         {pasteInfo.length > 0 && (
           <div className="space-y-0.5 text-sm" aria-live="polite">
